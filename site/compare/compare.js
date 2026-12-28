@@ -140,6 +140,7 @@ async function show() {
     scene = stats[index];
   const paths = ['live', $('scope').value].map((k) => '../volumes/' + scene.id + '-' + k + '.webp');
   images = null;
+  $('loading').textContent = 'Loading matched frames…';
   $('loading').hidden = false;
   stage.setAttribute('aria-busy', 'true');
   update();
@@ -151,7 +152,10 @@ async function show() {
       if (img.naturalWidth !== W || img.naturalHeight !== H) throw Error('Unexpected image size');
       return img;
     })
-  );
+  ).catch((err) => {
+    // A slower request can fail after another comparison is already on screen.
+    if (request === serial) throw err;
+  });
   if (request !== serial) return;
   images = frames;
   $('downloadLive').href = paths[0];
