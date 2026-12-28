@@ -228,7 +228,8 @@ window.addEventListener('keydown', (e) => {
     if (manual !== null) compare();
     return;
   }
-  if (e.target.matches('input') && key !== ' ') return;
+  // Sliders and radio buttons use the arrow keys. Leave the other shortcuts active.
+  if (e.target.matches('input') && key.startsWith('arrow')) return;
   if (key === ' ' && e.target.closest('button,a')) return;
   if (e.repeat && !['arrowleft', 'arrowright'].includes(key)) return;
   if (key === ' ') {

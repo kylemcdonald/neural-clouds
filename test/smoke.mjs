@@ -36,6 +36,16 @@ try {
   assert.equal(error, 0);
   await page.keyboard.press('h');
   assert.ok(await page.locator('body.clean').count());
+  await page.keyboard.press('h');
+  // Shortcuts still work while the timeline has focus. Arrows move the slider.
+  const timeline = page.locator('#timeline');
+  await timeline.focus();
+  await page.keyboard.press('c');
+  await page.locator('#compare[aria-pressed="true"]').waitFor();
+  await page.keyboard.press('c');
+  await page.locator('#compare[aria-pressed="false"]').waitFor();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(Number(await timeline.inputValue()), 12.51);
   await page.evaluate(
     async (files) => {
       await Promise.all(
